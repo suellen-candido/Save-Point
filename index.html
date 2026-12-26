@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Um pequeno ponto salvo — 01.12.2026.">
+  <title>PI.SC - SavePoint </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="game-screen" id="game-screen" aria-label="Ponto de salvamento">
+      <section class="name-panel dialog fade-in" id="name-panel">
+        <p class="dialog__text name-prompt" id="name-prompt" aria-live="polite"></p>
+        <form class="name-form" id="name-form" hidden>
+          <label for="visitor-name">Seu nome</label>
+          <div class="name-form__row">
+            <input id="visitor-name" name="visitor-name" maxlength="16" autocomplete="given-name" placeholder="digite aqui..." required>
+            <button class="text-button" type="submit">Continuar <span aria-hidden="true">›</span></button>
+          </div>
+          <p class="name-error" id="name-error" role="alert" aria-live="assertive" hidden>Você não é o destinatário desse presente.</p>
+        </form>
+      </section>
+
+      <button class="save-star" id="save-star" type="button" aria-label="Interagir com a estrela de salvamento" disabled hidden>
+        <img src="scr/save-star.gif" alt="">
+      </button>
+      <p class="dialog dialog--intro" id="intro-dialog" aria-live="polite" hidden></p>
+
+      <section class="dialog save-dialog" id="save-dialog" aria-label="Salvar progresso" hidden>
+        <div class="save-heading"><span id="save-name">USER</span><span>LV 1</span><time id="save-time">00:00</time></div>
+        <p class="save-location">01/12/2026 — Primeiro mês juntos</p>
+        <p class="save-message" id="save-message" aria-live="polite"></p>
+        <div class="dialog-actions" id="dialog-actions">
+          <button id="save-button" type="button" class="save-option is-selected"><img class="heart-cursor is-visible" src="scr/heart.png" alt=""><span>Salvar</span></button>
+          <button id="back-button" type="button" class="save-option"><img class="heart-cursor" src="scr/heart.png" alt=""><span>Voltar</span></button>
+        </div>
+        <p class="key-hint">↑ ↓ / A D selecionar · Z confirmar · X voltar</p>
+      </section>
+    </section>
+
+    <div class="transition" id="transition" aria-hidden="true"></div>
+
+    <section class="album" id="album" aria-label="Álbum de memórias" hidden>
+      <header class="album__header">
+        <p class="eyebrow">01.12.2026 — 01.01.2027</p>
+        <h1>Um mês de nós.</h1>
+        <p class="album__subtitle">algumas memórias que eu quero guardar.</p>
+        <p class="scroll-hint">role devagar <span aria-hidden="true">↓</span></p>
+      </header>
+      <div class="memory-grid" id="memory-grid"></div>
+
+      <section class="letter-scene" id="letter-scene" aria-label="Mensagem da Suellen">
+        <div class="dialog letter-dialog" id="letter-dialog">
+          <div class="letter-dialog__top">
+            <div class="avatar-frame"><img id="dialog-avatar" src="scr/su-inicio.png" alt="Avatar da Suellen"></div>
+            <div class="letter-dialog__identity"><strong>Suellen Cândido</strong><span>LV 1</span></div>
+          </div>
+          <p class="letter-dialog__text" id="letter-dialog-text" aria-live="polite">* ei, meu bem...</p>
+          <div class="dialog-actions letter-dialog__actions" id="letter-dialog-actions">
+            <button class="save-option is-selected" id="dialog-continue" type="button"><img class="heart-cursor is-visible" src="scr/heart.png" alt=""><span>Continuar</span></button>
+            <button class="save-option" id="dialog-back" type="button"><img class="heart-cursor" src="scr/heart.png" alt=""><span>Voltar</span></button>
+          </div>
+          <p class="key-hint">↑ ↓ / A D selecionar · Z confirmar · X voltar</p>
+        </div>
+
+        <div class="envelope-area" id="envelope-area" hidden>
+          <p class="envelope-prompt">* tem uma última coisinha que eu fiz pra você.</p>
+          <button class="envelope-button" id="open-letter" type="button" aria-label="Abrir a carta">
+            <img id="envelope-sprite" src="scr/carta-parada.png" data-static-src="scr/carta-parada.png" data-animated-src="scr/carta-animada.gif" alt="Cartinha com um coração vermelho">
+          </button>
+          <p class="key-hint">Z ou clique para abrir</p>
+        </div>
+
+        <section class="letter-reader" id="letter-reader" aria-label="Carta da Suellen" hidden>
+          <div class="letter-reader__heading"><span>Suellen Cândido</span><span>LV 1</span><span id="page-count">1 / 3</span></div>
+          <div class="letter-page-wrap">
+            <img class="letter-page" id="letter-page" src="scr/cartap1.png" alt="Página 1 da carta">
+            <button class="page-next-corner" id="corner-next" type="button" aria-label="Avançar página">▶</button>
+          </div>
+          <div class="letter-controls" id="letter-controls">
+            <button class="reader-button" id="page-back" type="button" hidden>◀ Voltar</button>
+            <button class="reader-button reader-button--primary" id="page-next" type="button">Avançar ▶</button>
+            <button class="reader-button reader-button--primary" id="close-letter" type="button" hidden>Fechar ✕</button>
+          </div>
+          <p class="key-hint">← → navegar · Z avançar · X voltar/fechar</p>
+        </section>
+      </section>
+
+      <button class="return-button" id="return-button" type="button">Voltar ao ponto salvo</button>
+    </section>
+  </main>
+  <aside class="music-control" id="music-control" aria-label="Controle de volume da trilha sonora" hidden>
+    <button class="music-control__toggle" id="music-toggle" type="button" aria-label="Silenciar música" aria-pressed="false">
+      <img src="scr/volume-speaker.png" alt="">
+      <span class="music-control__mute-mark" aria-hidden="true">×</span>
+    </button>
+    <label class="music-control__slider-label" for="music-volume">Volume</label>
+    <input id="music-volume" class="music-control__slider" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volume da música">
+  </aside>
+  <audio id="home-ost" src="scr/013-HOME-OST.mp3" preload="auto" loop></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
